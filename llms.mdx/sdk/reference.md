@@ -26,7 +26,7 @@ description: SDK exceptions and typed result models.
 - `WebFetchResult`
 - `RuntimeContextResult`
 - `SandboxInfo`
-- `ManagerCapacityResult`, `CapacityResource`
+- `ManagerCapacityResult`, `CapacityPool`
 - `LimitsStatus`
 - `SessionHandle`
 - `ContentBlock`

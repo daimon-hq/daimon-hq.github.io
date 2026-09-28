@@ -56,14 +56,13 @@ See [Sandbox policy](/config/policy) for the full schema and a worked example.
 
 ## Manager
 
-Compose sets these on `processd-sandbox-manager`. The important ones:
+The Kubernetes Helm chart sets these on `processd-manager`:
 
 | Variable | Typical | Meaning |
 | --- | --- | --- |
-| `PROCESSD_MANAGER_HOST` / `PORT` | `0.0.0.0` / `18080` | Manager HTTP API (compose network). Clients talk to the scheduler on `:18081`. |
-| `PROCESSD_MANAGER_PUBLIC_MCP_HOST` | LAN or Tailscale IP, **not** `0.0.0.0` | Host clients use to reach sandbox MCP workers. |
 | `PROCESSD_MANAGER_PUBLIC_BASE_URL` | `http://127.0.0.1:18080` | Base URL returned by the manager. Scheduler rewrites this to its own `public_base_url`. |
-| `PROCESSD_MANAGER_LIMITS_MODE` | `required` in release compose | Fail sandbox create if cgroups cannot apply. |
 | `PROCESSD_MANAGER_SANDBOX_TTL_SECONDS` | `3600` | Idle sandbox lifetime. |
+| `PROCESSD_K8S_POOL_TARGET` | `2` | Number of idle sandbox Pods to keep ready. |
+| `PROCESSD_K8S_MAX_SANDBOXES` | unset | Optional cap on creating and running sandboxes, including Pods terminating or awaiting cleanup; does not change the idle pool target. |
 
 Cluster walkthrough: [Sandbox cluster](/cluster).

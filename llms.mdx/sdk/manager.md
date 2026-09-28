@@ -25,11 +25,17 @@ Check if the manager is reachable and healthy.
 
 ### `async manager.capacity() -> ManagerCapacityResult`
 
-Get current capacity info — memory, PID, CPU limits and usage.
+Get the ready idle Pod count and the remaining active sandbox slots. `available_now`
+is bounded by both the ready pool and any configured activity limit. When no
+`maxSandboxes` limit is configured, `max_sandboxes` and `remaining_slots` are
+`None`. The result also includes `running_sandboxes`, `creating_sandboxes`,
+`releasing_sandboxes` (Pods terminating or awaiting cleanup),
+`pool.target`, `pool.ready`, `pool.pending`, and a `status` of `ready`,
+`warming`, `pool_empty`, `at_limit`, or `over_limit`.
 
 ```python
 capacity = await manager.capacity()
-print(capacity.mode, capacity.memory_bytes.available)
+print(capacity.available_now, capacity.remaining_slots, capacity.pool.pending)
 ```
 
 ### `async manager.create_sandbox() -> DaimonSandbox`
