@@ -15,22 +15,9 @@ pip install daimon-sdk
 
 PyPI: [daimon-sdk](https://pypi.org/project/daimon-sdk/)
 
-## Start the cluster locally
+## Start a Kubernetes sandbox cluster
 
-Walkthrough, compose, and cgroup notes: [Sandbox cluster](/cluster). Short form:
-
-```bash
-for f in compose.manager.yaml compose.manager.cgroup.yaml compose.manager.scheduler.yaml scheduler-config.local.yaml; do
-  curl -LO "https://daimon-hq.github.io/scripts/$f"
-done
-PROCESSD_MANAGER_LIMITS_MODE=required docker compose \
-  -p processd-local \
-  -f compose.manager.yaml \
-  -f compose.manager.cgroup.yaml \
-  -f compose.manager.scheduler.yaml \
-  up -d --force-recreate processd-sandbox-manager processd-scheduler
-curl -i http://127.0.0.1:18081/health
-```
+Deploy the manager and scheduler with the [Helm chart](https://github.com/daimon-hq/processd/tree/main/core/deploy/chart/processd). For local validation, `cd core && make e2e-k8s` builds the images and deploys them into an isolated namespace in an existing kind cluster. See [Sandbox cluster](/cluster) for the deployment model.
 
 ## Quickstart
 

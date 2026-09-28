@@ -13,7 +13,7 @@ The release binary is **static musl** (`processd-mcp-linux-amd64` / `processd-mc
 curl -fsSL https://github.com/daimon-hq/release/releases/latest/download/install-processd-kernel.sh | sudo bash -s -- install
 ```
 
-Writes `/usr/local/bin/processd-mcp`, systemd unit `processd-mcp.service`, and `/etc/processd-mcp/processd-mcp.env` (`MCP_HOST=127.0.0.1`, `MCP_PORT=8080`, random `PROCESSD_TOKEN`). Pin a tag with `PROCESSD_RELEASE_TAG=core-v0.1.13` if you do not want latest.
+Writes `/usr/local/bin/processd-mcp`, systemd unit `processd-mcp.service`, and `/etc/processd-mcp/processd-mcp.env` (`MCP_HOST=127.0.0.1`, `MCP_PORT=8080`, random `PROCESSD_TOKEN`). Pin a tag with `PROCESSD_RELEASE_TAG=core-v1.0.0` if you do not want latest.
 
 ```bash
 sudo systemctl status processd-mcp --no-pager

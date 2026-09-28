@@ -34,7 +34,8 @@ print(capacity.mode, capacity.memory_bytes.available)
 
 ### `async manager.create_sandbox() -> DaimonSandbox`
 
-Create a fresh sandbox workspace.
+Create a fresh sandbox workspace. The SDK waits for the Kubernetes Pod to reach
+`running`; the manager API may initially return `creating`.
 
 ### `async manager.find_or_create_sandbox(*, labels, ttl_seconds=None) -> DaimonSandbox`
 
@@ -58,15 +59,17 @@ Get sandbox info by ID.
 
 ### `async manager.start_sandbox(sandbox_id) -> SandboxInfo`
 
-Start (resume) a stopped sandbox.
+Start a stopped sandbox in a new Pod with a fresh workspace.
 
 ### `async manager.stop_sandbox(sandbox_id) -> SandboxInfo`
 
-Stop (pause) a running sandbox.
+Stop a running sandbox and destroy its Pod and workspace. The SDK waits until
+Kubernetes confirms the Pod has stopped.
 
-### `async manager.delete_sandbox(sandbox_id) -> None`
+### `async manager.delete_sandbox(sandbox_id) -> bool`
 
-Delete a sandbox and its workspace permanently.
+Delete a sandbox and its workspace permanently. Returns `False` while the Pod
+is still terminating (`deleting`), then `True` once the Pod and record are gone.
 
 ### `manager.sandbox(*, delete_on_exit=True) -> SandboxContext`
 

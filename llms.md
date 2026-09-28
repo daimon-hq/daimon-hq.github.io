@@ -1,6 +1,6 @@
 ---
 title: Introduction
-description: Rust MCP sandbox for AI agents. Isolate Linux workspaces with nsjail and drive them from Claude Code or Cursor.
+description: Rust MCP sandbox for AI agents. Isolate Linux workspaces with kernel policy or Kubernetes Pods and drive them from Claude Code or Cursor.
 ---
 
 DAIMON exposes an MCP server whose tools line up with Claude Code's built-ins — `Bash`, `Read`, `Write`, `Edit`, `Glob`, `Grep`, `WebFetch`, plus a PTY session. Point an MCP client at a Linux host and the agent drives that machine's terminal as if the tools were local.
@@ -63,7 +63,7 @@ Clients send `X-Access-Token`. `/health` is unauthenticated.
   <Card
     title="Sandbox cluster"
     href="/cluster"
-    description="Scheduler in front, manager containers, nsjail sandboxes built inside each manager."
+    description="Scheduler and manager Deployments with one temporary Kubernetes Pod per sandbox."
   />
   <Card
     title="macOS app"
