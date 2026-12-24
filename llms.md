@@ -7,21 +7,31 @@ DAIMON exposes an MCP server whose tools line up with Claude Code's built-ins �
 
 The kernel is a single Rust binary (static musl, `amd64` / `arm64`).
 
-The wire is **plain HTTP**. There is no TLS. Do not expose the port on the public internet.
+By itself, `processd-mcp` speaks **plain HTTP** with a static `X-Access-Token` — never expose that port directly on the public internet. For remote HTTPS access, the installer can also deploy `processd-auth-gateway` (OAuth 2.1 + PKCE) behind Tailscale Funnel or Cloudflare Tunnel.
 
 ## Quick start (Debian / Ubuntu)
 
-```bash
-curl -fsSL https://github.com/daimon-hq/release/releases/latest/download/install-processd-kernel.sh | sudo bash -s -- install
+The installer runs interactively when attached to a TTY and lets you choose between `local`, `public`, and `raw` modes. You can also pass flags directly:
 
-# Default bind is 127.0.0.1:8080 in /etc/processd-mcp/processd-mcp.env
-# To listen on another address, set MCP_HOST yourself (do not use 0.0.0.0 on a public NIC).
-# Prefer Tailscale: bind the tailnet IP (tailscale ip -4) or keep loopback and use tailscale serve.
+```bash
+# Local only (127.0.0.1:8080, static X-Access-Token)
+curl -fsSL https://github.com/daimon-hq/release/releases/latest/download/install-processd-kernel.sh \
+  | sudo bash -s -- install --mode local
+
 curl -i http://127.0.0.1:8080/health   # 204
 sudo awk -F= '/^PROCESSD_TOKEN=/{print $2}' /etc/processd-mcp/processd-mcp.env
 ```
 
-Paste this into Claude Code (`.mcp.json`) or Cursor MCP settings, replacing the token. If you bound a Tailscale IP, put that host in `url` instead of `127.0.0.1`.
+Or deploy **public HTTPS with OAuth** (kernel + auth gateway + Tailscale Funnel; requires `tailscale` logged in with Funnel enabled):
+
+```bash
+curl -fsSL https://github.com/daimon-hq/release/releases/latest/download/install-processd-kernel.sh \
+  | sudo bash -s -- install --mode public --expose tailscale --yes
+
+sudo cat /etc/processd-auth-gateway/owner_code
+```
+
+For `local` mode, paste this into Claude Code (`.mcp.json`) or Cursor MCP settings, replacing the token. If you bound a Tailscale IP, put that host in `url` instead of `127.0.0.1`. For `public` mode, use `https://<public-host>/mcp` without `headers` and approve the OAuth flow in your browser with the owner code.
 
 ```json
 {
@@ -37,7 +47,7 @@ Paste this into Claude Code (`.mcp.json`) or Cursor MCP settings, replacing the 
 }
 ```
 
-Other clients: [Connect](/connect). Other distros, Tailscale, upgrade: [Linux binary](/terminal).
+Other clients and OAuth setup: [Connect](/connect). All modes, Cloudflare Tunnel, upgrade, status: [Linux binary](/terminal).
 
 ## Core MCP tools
 
@@ -50,7 +60,7 @@ Other clients: [Connect](/connect). Other distros, Tailscale, upgrade: [Linux bi
 | `exec_command` / `write_stdin` | Interactive PTY session when you need a real TTY. |
 | `GetRuntimeContext` | Workdir, filesystem/network policy, and tool capabilities. |
 
-Clients send `X-Access-Token`. `/health` is unauthenticated.
+Direct kernel requests use `X-Access-Token` (`/health` is unauthenticated). Behind `processd-auth-gateway` (`public` mode), clients authenticate with OAuth 2.1 `Authorization: Bearer <token>` (`/healthz` is unauthenticated).
 
 ## Tutorials
 
@@ -58,17 +68,17 @@ Clients send `X-Access-Token`. `/health` is unauthenticated.
   <Card
     title="Linux binary"
     href="/terminal"
-    description="Static musl binary on any Linux. One-liner installer is Debian/Ubuntu + systemd. Put Tailscale in front — MCP is not encrypted."
+    description="Static musl binaries for Linux. One-liner installer supports local, public OAuth + HTTPS tunnel (Tailscale Funnel / Cloudflare Tunnel), and raw modes."
   />
   <Card
     title="Connect"
     href="/connect"
-    description="Claude Code, Cursor, or any HTTP MCP client: URL + X-Access-Token."
+    description="Claude Code, Cursor, or any HTTP MCP client: OAuth 2.1 over HTTPS or direct URL + X-Access-Token."
   />
   <Card
     title="Configuration"
     href="/config"
-    description="Environment file and sandbox-policy.yaml: host, token, paths, network."
+    description="Kernel env, OAuth auth gateway env, deploy state, and sandbox-policy.yaml."
   />
 </Cards>
 
