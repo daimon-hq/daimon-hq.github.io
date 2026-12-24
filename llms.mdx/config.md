@@ -1,6 +1,6 @@
 ---
 title: Configuration
-description: Environment variables and sandbox-policy.yaml for processd-mcp and the sandbox manager.
+description: Environment variables and sandbox-policy.yaml for processd-mcp.
 ---
 
 Two files matter on a Linux binary install:
@@ -9,8 +9,6 @@ Two files matter on a Linux binary install:
 | --- | --- |
 | `/etc/processd-mcp/processd-mcp.env` | Process environment. systemd `EnvironmentFile`. |
 | Policy YAML (optional) | Kernel sandbox. Path in `MCP_SANDBOX_POLICY_FILE`. |
-
-The desktop app writes the same YAML schema through the GUI. The manager image is configured with `PROCESSD_MANAGER_*` env vars in compose.
 
 There is **no hot reload**. Change env or YAML, then restart the process.
 
@@ -53,16 +51,3 @@ sudo systemctl restart processd-mcp
 ## Policy YAML
 
 See [Sandbox policy](/config/policy) for the full schema and a worked example.
-
-## Manager
-
-The Kubernetes Helm chart sets these on `processd-manager`:
-
-| Variable | Typical | Meaning |
-| --- | --- | --- |
-| `PROCESSD_MANAGER_PUBLIC_BASE_URL` | `http://127.0.0.1:18080` | Base URL returned by the manager. Scheduler rewrites this to its own `public_base_url`. |
-| `PROCESSD_MANAGER_SANDBOX_TTL_SECONDS` | `3600` | Idle sandbox lifetime. |
-| `PROCESSD_K8S_POOL_TARGET` | `2` | Number of idle sandbox Pods to keep ready. |
-| `PROCESSD_K8S_MAX_SANDBOXES` | unset | Optional cap on creating and running sandboxes, including Pods terminating or awaiting cleanup; does not change the idle pool target. |
-
-Cluster walkthrough: [Sandbox cluster](/cluster).

@@ -27,7 +27,7 @@ echo 'MCP_SANDBOX_POLICY_FILE=/etc/processd-mcp/policy.yaml' | \
 sudo systemctl restart processd-mcp
 ```
 
-On macOS the desktop app writes this YAML for you. You can still drop a file and point `MCP_SANDBOX_POLICY_FILE` at it.
+On macOS, drop a file and point `MCP_SANDBOX_POLICY_FILE` at it.
 
 ## Anatomy
 
@@ -85,7 +85,6 @@ macOS uses `sandbox-exec` instead of Landlock; the same YAML `filesystem_policy`
 
 ```bash
 sudo systemctl restart processd-mcp
-# or restart from the desktop app
 ```
 
-Then `GetRuntimeContext` should show the policy you wrote. If startup fails, `journalctl -u processd-mcp -n 200 --no-pager` (Linux) or the app log panel (macOS).
+Then `GetRuntimeContext` should show the policy you wrote. If startup fails, check `journalctl -u processd-mcp -n 200 --no-pager` on Linux.

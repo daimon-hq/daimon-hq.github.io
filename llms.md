@@ -1,11 +1,11 @@
 ---
 title: Introduction
-description: Rust MCP sandbox for AI agents. Isolate Linux workspaces with kernel policy or Kubernetes Pods and drive them from Claude Code or Cursor.
+description: Rust MCP sandbox for AI agents. Isolate Linux workspaces with kernel policy and drive them from Claude Code or Cursor.
 ---
 
 DAIMON exposes an MCP server whose tools line up with Claude Code's built-ins — `Bash`, `Read`, `Write`, `Edit`, `Glob`, `Grep`, `WebFetch`, plus a PTY session. Point an MCP client at a Linux host and the agent drives that machine's terminal as if the tools were local.
 
-The kernel is a single Rust binary (static musl, `amd64` / `arm64`). The same runtime is bundled in the sandbox-manager image and the macOS desktop app.
+The kernel is a single Rust binary (static musl, `amd64` / `arm64`).
 
 The wire is **plain HTTP**. There is no TLS. Do not expose the port on the public internet.
 
@@ -37,7 +37,7 @@ Paste this into Claude Code (`.mcp.json`) or Cursor MCP settings, replacing the 
 }
 ```
 
-Other clients, cluster, and desktop URLs: [Connect](/connect). Other distros, Tailscale, upgrade: [Linux binary](/terminal).
+Other clients: [Connect](/connect). Other distros, Tailscale, upgrade: [Linux binary](/terminal).
 
 ## Core MCP tools
 
@@ -61,19 +61,9 @@ Clients send `X-Access-Token`. `/health` is unauthenticated.
     description="Static musl binary on any Linux. One-liner installer is Debian/Ubuntu + systemd. Put Tailscale in front — MCP is not encrypted."
   />
   <Card
-    title="Sandbox cluster"
-    href="/cluster"
-    description="Scheduler and manager Deployments with one temporary Kubernetes Pod per sandbox."
-  />
-  <Card
-    title="macOS app"
-    href="/desktop"
-    description="Launch the desktop app, edit policy visually, run the kernel locally."
-  />
-  <Card
     title="Connect"
     href="/connect"
-    description="Claude Code, Cursor, or the SDK: URL + X-Access-Token."
+    description="Claude Code, Cursor, or any HTTP MCP client: URL + X-Access-Token."
   />
   <Card
     title="Configuration"
@@ -82,4 +72,4 @@ Clients send `X-Access-Token`. `/health` is unauthenticated.
   />
 </Cards>
 
-Assets come from [daimon-hq/release](https://github.com/daimon-hq/release/releases) **latest**. A new `core-v*` or `gui-v*` tag updates what the install commands download.
+Assets come from [daimon-hq/release](https://github.com/daimon-hq/release/releases) **latest**. A new `core-v*` tag updates what the install commands download.
